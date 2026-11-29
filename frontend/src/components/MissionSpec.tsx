@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { getMissionSpec, updateMissionSpec } from "../lib/api";
+import { dashboardPreview, getMissionSpec, updateMissionSpec } from "../lib/api";
 import { FileText, Save, Check } from "lucide-react";
 
 export default function MissionSpec() {
@@ -10,6 +10,7 @@ export default function MissionSpec() {
   const [saved, setSaved] = useState(false);
 
   useEffect(() => {
+    if (dashboardPreview) return;
     getMissionSpec().then((data) => {
       setContent(data.content || "");
     });
@@ -32,7 +33,7 @@ export default function MissionSpec() {
         </div>
         <button
           onClick={handleSave}
-          disabled={saving}
+          disabled={saving || dashboardPreview}
           className="flex items-center gap-1.5 px-3 py-1.5 bg-[var(--accent-gold)]/10 hover:bg-[var(--accent-gold)]/20 text-[var(--accent-gold)] rounded-lg text-xs font-bold transition-all disabled:opacity-50"
         >
           {saved ? <Check className="w-3.5 h-3.5" /> : <Save className="w-3.5 h-3.5" />}
@@ -42,6 +43,7 @@ export default function MissionSpec() {
       <div className="flex-1 p-0">
         <textarea
           value={content}
+          readOnly={dashboardPreview}
           onChange={(e) => setContent(e.target.value)}
           placeholder="Mission Spec..."
           className="w-full h-full bg-transparent p-5 text-sm text-[var(--text-secondary)] font-mono focus:outline-none resize-none"

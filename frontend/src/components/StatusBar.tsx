@@ -6,6 +6,7 @@ import { useWsStore } from "../stores/wsStore";
 import { useCostStore } from "../stores/costStore";
 import { useMissionStore } from "../stores/missionStore";
 import { useAgentStore } from "../stores/agentStore";
+import { dashboardPreview } from "../lib/api";
 
 export default function StatusBar() {
   const connected = useWsStore((s) => s.connected);
@@ -22,7 +23,7 @@ export default function StatusBar() {
   useEffect(() => {
     setNow(new Date());
     const i = setInterval(() => setNow(new Date()), 1000);
-    loadConfig();
+    if (!dashboardPreview) loadConfig();
     return () => clearInterval(i);
   }, []);
 
@@ -68,9 +69,9 @@ export default function StatusBar() {
       <div className="flex items-center gap-4">
         <div>
           <h1 className="text-sm font-bold tracking-wider text-[var(--text-primary)]">
-            GODFATHER <span className="text-[var(--accent-gold)]">PROTOCOL</span>
+            <small className="mr-2 text-[10px] text-[var(--text-muted)]">Console</small> Godfather Project
           </h1>
-          <p className="text-[10px] text-[var(--text-muted)] tracking-wide">v2.0 · Omni-Orchestrator</p>
+          <p className="text-[10px] text-[var(--text-muted)] tracking-wide">Non-working legacy test build</p>
         </div>
         {currentMission && (
           <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[var(--surface-elevated)] border border-[var(--border-subtle)]">
@@ -120,12 +121,13 @@ export default function StatusBar() {
             : "bg-red-500/5 border-red-500/20 text-red-400"
         }`}>
           {connected ? <Wifi className="w-3 h-3" /> : <WifiOff className="w-3 h-3" />}
-          <span className="text-[11px] font-medium">{connected ? "Live" : "Offline"}</span>
+          <span className="text-[11px] font-medium">{dashboardPreview ? "Preview" : connected ? "Live" : "Offline"}</span>
         </div>
 
         {/* Settings */}
         <button 
           onClick={() => { loadConfig(); setShowSettings(true); }}
+          disabled={dashboardPreview}
           className="flex items-center justify-center w-8 h-8 rounded-lg bg-[var(--surface-elevated)] border border-[var(--border-subtle)] text-[var(--text-muted)] hover:text-[var(--accent-gold)] hover:border-[var(--accent-gold)]/50 transition-colors"
         >
           <SettingsIcon className="w-4 h-4" />

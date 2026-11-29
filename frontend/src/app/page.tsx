@@ -10,7 +10,7 @@ import { wsManager } from "../lib/websocket";
 import { useAgentStore } from "../stores/agentStore";
 import { useMissionStore } from "../stores/missionStore";
 import { useCostStore } from "../stores/costStore";
-import { getAgents, getMissions, getCostSummary } from "../lib/api";
+import { dashboardPreview, getAgents, getMissions, getCostSummary } from "../lib/api";
 
 import ChatPanel from "../components/ChatPanel";
 import AgentFlow from "../components/AgentFlow";
@@ -47,6 +47,7 @@ function CommandCenterContent() {
   const setCurrentMission = useMissionStore((s) => s.setCurrentMission);
 
   useEffect(() => {
+    if (dashboardPreview) return;
     wsManager.connect();
     loadData();
     return () => { wsManager.disconnect(); };

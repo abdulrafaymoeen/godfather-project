@@ -1,3 +1,5 @@
+export const dashboardPreview = process.env.NEXT_PUBLIC_GODFATHER_PREVIEW === "1";
+
 export async function getMissionSpec() {
   const res = await fetch("/api/mission/spec");
   return res.json();

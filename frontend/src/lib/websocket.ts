@@ -11,6 +11,7 @@ class GodfatherWebSocket {
   private reconnectTimeout: ReturnType<typeof setTimeout> | null = null;
 
   connect() {
+    if (process.env.NEXT_PUBLIC_GODFATHER_PREVIEW === "1") return;
     if (this.ws?.readyState === WebSocket.OPEN) {
       return;
     }

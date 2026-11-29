@@ -2,7 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  agentRules: false,
   async rewrites() {
+    if (process.env.NEXT_PUBLIC_GODFATHER_PREVIEW === "1") return [];
     return [
       {
         source: "/api/:path*",

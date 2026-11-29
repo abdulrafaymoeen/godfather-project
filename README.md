@@ -8,6 +8,10 @@ This repository archives the test-stage frontend and backend source. The plannin
 
 The release excludes credentials, private agent prompt profiles and local configuration, databases, logs, and generated assets.
 
+## View the dashboard
+
+In `frontend`, install the locked dependencies with `npm ci`. Set `NEXT_PUBLIC_GODFATHER_PREVIEW=1` in your environment and run `npm run dev`. Open [the local dashboard](http://127.0.0.1:3000/). This mode serves the interface with backend requests and agent execution disconnected.
+
 ## License
 
 AbdulRafay Moeen’s original code is covered by the [Console Personal Use License](LICENSE). Personal use and testing are free. Commercial use requires prior written permission. Third-party dependencies retain their own terms.
