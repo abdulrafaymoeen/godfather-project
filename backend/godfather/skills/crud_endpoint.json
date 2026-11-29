@@ -1,0 +1,13 @@
+{
+    "skill_id": "crud_endpoint_generator",
+    "version": "1.0.0",
+    "description": "Generates a standard CRUD API endpoint with consistent naming",
+    "applicable_agents": ["soldier-backend-01"],
+    "parameters": {
+        "endpoint_name": { "type": "string", "required": true },
+        "http_method": { "type": "string", "default": "GET" },
+        "include_tests": { "type": "boolean", "default": true }
+    },
+    "template": "Create a {{http_method}} endpoint at /api/{{endpoint_name}} that...",
+    "post_skill_checks": ["consigliere_scan", "run_tests"]
+}

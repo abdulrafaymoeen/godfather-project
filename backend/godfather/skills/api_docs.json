@@ -1,0 +1,11 @@
+{
+    "skill_id": "api_documentation",
+    "version": "1.0.0",
+    "description": "Generates OpenAPI-compatible docs from endpoint code",
+    "applicable_agents": ["soldier-doc-01"],
+    "parameters": {
+        "endpoint_path": { "type": "string", "required": true }
+    },
+    "template": "Generate OpenAPI documentation for the endpoint at {{endpoint_path}}...",
+    "post_skill_checks": []
+}

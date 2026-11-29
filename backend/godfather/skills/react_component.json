@@ -1,0 +1,12 @@
+{
+    "skill_id": "react_component_scaffold",
+    "version": "1.0.0",
+    "description": "Creates a component following project conventions",
+    "applicable_agents": ["soldier-frontend-01"],
+    "parameters": {
+        "component_name": { "type": "string", "required": true },
+        "include_styles": { "type": "boolean", "default": true }
+    },
+    "template": "Create a React component named {{component_name}}...",
+    "post_skill_checks": ["consigliere_scan"]
+}

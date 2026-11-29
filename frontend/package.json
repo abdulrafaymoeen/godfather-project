@@ -1,0 +1,36 @@
+{
+  "name": "console-godfather-project",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.62.0",
+    "@xyflow/react": "^12.10.2",
+    "clsx": "^2.1.0",
+    "framer-motion": "^12.0.0",
+    "lucide-react": "^0.509.0",
+    "next": "^16.2.6",
+    "nuqs": "^2.8.9",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "recharts": "^2.15.0",
+    "tailwind-merge": "^3.0.0",
+    "virtua": "^0.49.1",
+    "zustand": "^5.0.13"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.4.15",
+    "@tailwindcss/postcss": "^4.0.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tailwindcss": "^4.3.0",
+    "typescript": "^5.7.0",
+    "wait-on": "^9.0.10"
+  }
+}

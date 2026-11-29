@@ -1,0 +1,11 @@
+{
+    "skill_id": "test_suite_template",
+    "version": "1.0.0",
+    "description": "Generates a test file with standard setup/teardown",
+    "applicable_agents": ["soldier-test-01"],
+    "parameters": {
+        "test_name": { "type": "string", "required": true }
+    },
+    "template": "Create a test suite named {{test_name}}...",
+    "post_skill_checks": []
+}
